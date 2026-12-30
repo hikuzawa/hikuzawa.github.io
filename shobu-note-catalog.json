@@ -1,0 +1,163 @@
+{
+  "version": "2026.12",
+  "updatedAt": "2026-12-30",
+  "machines": [
+    {
+      "name": "スマスロ北斗の拳",
+      "maker": "サミー",
+      "category": "slot"
+    },
+    {
+      "name": "スマスロ モンキーターンV",
+      "maker": "山佐",
+      "category": "slot"
+    },
+    {
+      "name": "マイジャグラーV",
+      "maker": "北電子",
+      "category": "slot"
+    },
+    {
+      "name": "アイムジャグラーEX",
+      "maker": "北電子",
+      "category": "slot"
+    },
+    {
+      "name": "L戦国乙女4 戦乱に閃く炯眼の軍師",
+      "maker": "平和",
+      "category": "slot"
+    },
+    {
+      "name": "Lゴッドイーター リザレクション",
+      "maker": "山佐",
+      "category": "slot"
+    },
+    {
+      "name": "Lパチスロ かぐや様は告らせたい",
+      "maker": "SANKYO",
+      "category": "slot"
+    },
+    {
+      "name": "スマスロ モンスターハンターライズ",
+      "maker": "エンターライズ",
+      "category": "slot"
+    },
+    {
+      "name": "L東京喰種",
+      "maker": "スパイキー",
+      "category": "slot"
+    },
+    {
+      "name": "L吉宗",
+      "maker": "大都技研",
+      "category": "slot"
+    },
+    {
+      "name": "新世紀エヴァンゲリオン～未来への咆哮～",
+      "maker": "ビスティ",
+      "category": "pachinko"
+    },
+    {
+      "name": "e Re:ゼロから始める異世界生活 season2",
+      "maker": "大都技研",
+      "category": "pachinko"
+    },
+    {
+      "name": "e北斗の拳10",
+      "maker": "サミー",
+      "category": "pachinko"
+    },
+    {
+      "name": "P大海物語5",
+      "maker": "三洋",
+      "category": "pachinko"
+    },
+    {
+      "name": "eからくりサーカス2 魔王ver.",
+      "maker": "SANKYO",
+      "category": "pachinko"
+    },
+    {
+      "name": "e東京喰種",
+      "maker": "ビスティ",
+      "category": "pachinko"
+    }
+  ],
+  "participants": [
+    {
+      "name": "C.ルメール",
+      "subtitle": "騎手・JRA",
+      "category": "horseRacing"
+    },
+    {
+      "name": "川田 将雅",
+      "subtitle": "騎手・JRA",
+      "category": "horseRacing"
+    },
+    {
+      "name": "戸崎 圭太",
+      "subtitle": "騎手・JRA",
+      "category": "horseRacing"
+    },
+    {
+      "name": "武 豊",
+      "subtitle": "騎手・JRA",
+      "category": "horseRacing"
+    },
+    {
+      "name": "坂井 瑠星",
+      "subtitle": "騎手・JRA",
+      "category": "horseRacing"
+    },
+    {
+      "name": "レガレイラ",
+      "subtitle": "競走馬・G1",
+      "category": "horseRacing"
+    },
+    {
+      "name": "ダノンデサイル",
+      "subtitle": "競走馬・G1",
+      "category": "horseRacing"
+    },
+    {
+      "name": "4320 峰 竜太",
+      "subtitle": "佐賀・A1",
+      "category": "boatRace"
+    },
+    {
+      "name": "4418 茅原 悠紀",
+      "subtitle": "岡山・A1",
+      "category": "boatRace"
+    },
+    {
+      "name": "4238 毒島 誠",
+      "subtitle": "群馬・A1",
+      "category": "boatRace"
+    },
+    {
+      "name": "4262 馬場 貴也",
+      "subtitle": "滋賀・A1",
+      "category": "boatRace"
+    },
+    {
+      "name": "古性 優作",
+      "subtitle": "大阪・SS",
+      "category": "keirin"
+    },
+    {
+      "name": "脇本 雄太",
+      "subtitle": "福井・SS",
+      "category": "keirin"
+    },
+    {
+      "name": "青山 周平",
+      "subtitle": "伊勢崎・S1",
+      "category": "autoRace"
+    },
+    {
+      "name": "鈴木 圭一郎",
+      "subtitle": "浜松・S1",
+      "category": "autoRace"
+    }
+  ]
+}
