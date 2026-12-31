@@ -1,0 +1,41 @@
+name: アプリお問い合わせ / App Inquiry
+description: 不具合報告・機能要望・ご質問はこちら / Bug reports, feature requests, or questions
+title: "[お問い合わせ] "
+labels: ["inquiry"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: 対象アプリ / App
+      options:
+        - TimeHack 時間管理ログ
+        - GarageNote 車・バイク整備記録
+        - こころトーク
+        - 勝負ノート / PlayLedger
+        - 家メンテノート
+        - いのちをつなぐ献血ログ
+        - 本ごよみ
+        - PackWise 旅行パッキング
+        - ゆいまる
+        - その他 / Other
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 種別 / Category
+      options:
+        - 不具合報告 / Bug Report
+        - 機能要望 / Feature Request
+        - 使い方・質問 / Question
+        - 課金・購入復元 / Billing & Restore
+        - その他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: 内容 / Message
+      description: 端末・OSバージョンや再現手順があればご記入ください。個人情報は書かないでください。
+    validations:
+      required: true
