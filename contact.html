@@ -3,110 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>お問い合わせ / Support — Aito Takazawa iOS Apps</title>
+  <meta http-equiv="refresh" content="0; url=https://app-support-desk.pages.dev/">
+  <title>お問い合わせ / App Support</title>
   <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #5b6472;
-      --border: #e5e7eb;
-      --primary: #1e3a5f;
-      --primary-hover: #152b47;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f141c;
-        --surface: #18202b;
-        --text: #f3f4f6;
-        --muted: #9ca3af;
-        --border: #283344;
-        --primary: #4f83c2;
-        --primary-hover: #6395d1;
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 40px 20px;
-    }
-    .card {
-      max-width: 640px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 28px;
-    }
-    h1 { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
-    p { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
-    .btn {
-      display: inline-flex;
+      background: #f6f7f9;
+      color: #111827;
+      display: flex;
+      min-height: 100vh;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      padding: 13px 18px;
-      background: var(--primary);
+      padding: 24px;
+    }
+    .card {
+      max-width: 480px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    h1 { font-size: 20px; margin-bottom: 10px; }
+    p { font-size: 14px; color: #5b6472; margin-bottom: 18px; }
+    a.btn {
+      display: inline-block;
+      background: #1e3a5f;
       color: #fff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      padding: 12px 22px;
+      border-radius: 10px;
     }
-    .btn:hover { background: var(--primary-hover); }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { background: rgba(127,127,127,0.08); }
-    .note {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-    .back {
-      display: inline-block;
-      margin-top: 22px;
-      font-size: 13.5px;
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .back:hover { text-decoration: underline; }
-    .faq {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-    .faq h2 { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
-    .faq li { font-size: 13.5px; color: var(--muted); margin: 0 0 8px 18px; }
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>お問い合わせ / Support</h1>
-    <p>TimeHack・GarageNote・勝負ノート・家メンテノート・献血ログ・本ごよみ・PackWise など、各種 iOS アプリの不具合報告・機能要望・ご質問を受け付けています。</p>
-
-    <a class="btn" id="formBtn" href="https://github.com/hikuzawa/hikuzawa.github.io/issues/new?template=inquiry.yml" target="_blank" rel="noopener">お問い合わせフォームを開く（AI 一次対応）</a>
-    <a class="btn btn-outline" href="https://forms.gle/KEpFhG8Ap8EDFieKA" target="_blank" rel="noopener">こころトーク専用フォームはこちら</a>
-
-    <p class="note">※ 受信した内容は自動分類・記録し、内容に応じて順次ご返信します。個人情報（住所・電話番号・カード番号等）は記載しないでください。</p>
-
-    <section class="faq">
-      <h2>よくあるご質問 / Quick FAQ</h2>
-      <ul>
-        <li><strong>機種変更・データ復元：</strong>各アプリの「設定」にある CSV バックアップ機能をご利用ください。</li>
-        <li><strong>Pro / 課金の復元：</strong>同じ Apple ID で「設定」内の「購入を復元」をタップすると無料で再有効化されます。</li>
-        <li><strong>データ保存先：</strong>各アプリの記録はお使いの端末内にのみ保存され、開発者サーバーへ送信されません。</li>
-      </ul>
-    </section>
-
-    <a class="back" href="index.html">← アプリ一覧へ戻る</a>
+    <h1>お問い合わせフォームへ移動しています…</h1>
+    <p>全アプリ共通・ログイン不要のお問い合わせ窓口です。</p>
+    <a class="btn" href="https://app-support-desk.pages.dev/">フォームを開く</a>
   </main>
 </body>
 </html>
