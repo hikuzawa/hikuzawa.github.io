@@ -1,47 +1,376 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aito Takazawa — Apps Support &amp; Privacy</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aito Takazawa — iOS Apps | 個人開発アプリ一覧</title>
+  <meta name="description" content="毎日の記録や管理をシンプルに。完全ローカル保存・維持費ゼロの個人開発 iOS アプリ一覧（TimeHack、GarageNote、こころトーク、勝負ノート、家メンテノート、本ごよみ、PackWise、献血ログ）。">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #5b6472;
+      --border: #e5e7eb;
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --live-bg: #e7f4ee;
+      --live-fg: #1f7a5c;
+      --soon-bg: #eef2ff;
+      --soon-fg: #3b4cca;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141c;
+        --surface: #18202b;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #283344;
+        --primary: #4f83c2;
+        --primary-hover: #6395d1;
+        --live-bg: #143129;
+        --live-fg: #34b387;
+        --soon-bg: #1f2a44;
+        --soon-fg: #93b4ff;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 36px 0 16px;
+    }
+    .section-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .icon-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .card-title-wrap {
+      min-width: 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .badge-live { background: var(--live-bg); color: var(--live-fg); }
+    .badge-soon { background: var(--soon-bg); color: var(--soon-fg); }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .links {
+      display: flex;
+      gap: 12px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    .links a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .links a:hover {
+      color: var(--text);
+      border-bottom-color: var(--text);
+    }
+    .note-box {
+      margin-top: 36px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .note-box a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .note-box a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Aito Takazawa — iOS Apps</h1>
-            <p>アプリサポート・プライバシーポリシー / Support &amp; Privacy Policies</p>
-        </header>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Aito Takazawa · iOS Apps</div>
+      <h1>シンプルでずっと使える記録アプリ集</h1>
+      <p>毎日の記録・管理・ふり返りをひとつに。会員登録不要・端末内保存を中心とした個人開発 iOS アプリの公式案内ページです。</p>
+    </header>
 
-        <main>
-            <section>
-                <h2>公開・提供中アプリ / Apps</h2>
-                <ul>
-                    <li><strong>TimeHack 時間管理ログ</strong> — <a href="timehack.html">プライバシーポリシー・サポート</a></li>
-                    <li><strong>GarageNote 車・バイクの整備記録</strong> — <a href="garagenote-support.html">サポート</a> / <a href="garagenote.html">プライバシーポリシー</a></li>
-                    <li><strong>こころトーク - 絵カードでおしゃべりサポート</strong> — <a href="kokorotalk-support.html">サポート</a> / <a href="kokorotalk.html">プライバシーポリシー</a></li>
-                    <li><strong>ゆいまる</strong> — <a href="yuimaru-support.html">サポート</a> / <a href="yuimaru.html">プライバシーポリシー</a></li>
-                    <li><strong>いのちをつなぐ献血ログ</strong> — <a href="kenketsu-log.html">プライバシーポリシー・サポート</a></li>
-                    <li><strong>PackWise - 旅行パッキング＆重量計算</strong> — <a href="packwise.html">プライバシーポリシー・サポート</a></li>
-                    <li><strong>本ごよみ - 読書記録と読書カレンダー</strong> — <a href="hongoyomi.html">プライバシーポリシー・サポート</a></li>
-                    <li><strong>家メンテノート (HomeCare Note)</strong> — <a href="iemaint-note.html">プライバシーポリシー・サポート</a></li>
-                </ul>
-            </section>
+    <h2 class="section-title">配信中のアプリ <span class="section-sub">Now on the App Store</span></h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <img class="icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cd/c2/88/cdc288a3-c3bb-4134-8bcd-2cd2093497ac/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/100x100bb.jpg" alt="TimeHack">
+          <div class="card-title-wrap">
+            <span class="badge badge-live">配信中 · 無料</span>
+            <h3>TimeHack 時間管理ログ</h3>
+          </div>
+        </div>
+        <p>勉強・仕事・趣味の時間をワンタップで記録し、日々の使い方を可視化。シンプルに続けられるタイムトラッカー。</p>
+        <div class="actions">
+          <a class="btn" href="https://apps.apple.com/jp/app/id6758551908" target="_blank" rel="noopener">App Store で見る</a>
+        </div>
+        <div class="links">
+          <a href="timehack.html">サポート・プライバシー</a>
+        </div>
+      </article>
 
-            <section>
-                <h2>Authorized Digital Sellers</h2>
-                <p><a href="app-ads.txt">app-ads.txt</a></p>
-            </section>
+      <article class="card">
+        <div class="card-head">
+          <img class="icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/47/7d/3c/477d3cd1-6532-706f-fa61-992be4e4ff75/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg" alt="GarageNote">
+          <div class="card-title-wrap">
+            <span class="badge badge-live">配信中 · 無料</span>
+            <h3>GarageNote 車・バイク整備記録</h3>
+          </div>
+        </div>
+        <p>オイル交換・車検・消耗品の交換周期と維持費をまとめて管理。愛車のメンテ履歴と型番メモが手元にすっきり収まります。</p>
+        <div class="actions">
+          <a class="btn" href="https://apps.apple.com/jp/app/id6801451120" target="_blank" rel="noopener">App Store で見る</a>
+        </div>
+        <div class="links">
+          <a href="garagenote-support.html">サポート</a>
+          <a href="garagenote.html">プライバシーポリシー</a>
+        </div>
+      </article>
 
-            <section>
-                <h2>お問い合わせ / Contact</h2>
-                <p><a href="mailto:aito.hikuzawa@gmail.com">aito.hikuzawa@gmail.com</a></p>
-            </section>
-        </main>
-
-        <footer>
-            <p>&copy; 2026 Aito Takazawa</p>
-        </footer>
+      <article class="card">
+        <div class="card-head">
+          <img class="icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/ea/85/d6ea858d-58a9-0efb-8caf-055d78ab488e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg" alt="こころトーク">
+          <div class="card-title-wrap">
+            <span class="badge badge-live">配信中 · 無料</span>
+            <h3>こころトーク</h3>
+          </div>
+        </div>
+        <p>絵カードをタップして気持ちやお願いを伝える、やさしいコミュニケーションサポートアプリ。お子さまや支援の現場にも。</p>
+        <div class="actions">
+          <a class="btn" href="https://apps.apple.com/jp/app/id6784210222" target="_blank" rel="noopener">App Store で見る</a>
+        </div>
+        <div class="links">
+          <a href="kokorotalk-support.html">サポート</a>
+          <a href="kokorotalk.html">プライバシーポリシー</a>
+        </div>
+      </article>
     </div>
+
+    <h2 class="section-title">まもなく配信（審査中） <span class="section-sub">Coming Soon</span></h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <div class="icon-badge" style="background: linear-gradient(180deg,#22426c,#142a48);">勝</div>
+          <div class="card-title-wrap">
+            <span class="badge badge-soon">審査中</span>
+            <h3>勝負ノート / PlayLedger</h3>
+          </div>
+        </div>
+        <p>競馬・競艇・競輪・パチスロ・麻雀・ポーカーの収支を1つに統合。番号タップ入力・対戦相手別内訳・時給分析・ダークモード対応。</p>
+        <div class="links">
+          <a href="shobu-note.html">サポート・プライバシー</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="icon-badge" style="background: linear-gradient(180deg,#447868,#2d564a);">家</div>
+          <div class="card-title-wrap">
+            <span class="badge badge-soon">審査中</span>
+            <h3>家メンテノート</h3>
+          </div>
+        </div>
+        <p>エアコン掃除・換気扇・浄水フィルター・防災備蓄の交換期限と型番メモをひとつにまとめる、北欧ホームケア手帳。</p>
+        <div class="links">
+          <a href="iemaint-note.html">サポート・プライバシー</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="icon-badge" style="background: linear-gradient(180deg,#e0455f,#b7263f);">献</div>
+          <div class="card-title-wrap">
+            <span class="badge badge-soon">審査中</span>
+            <h3>いのちをつなぐ献血ログ</h3>
+          </div>
+        </div>
+        <p>献血履歴・次回可能日カウントダウン・都道府県制覇マップ・ウィジェットを端末内完結で記録できる献血ライフログ。</p>
+        <div class="links">
+          <a href="kenketsu-log.html">サポート・プライバシー</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="icon-badge" style="background: linear-gradient(180deg,#3b6457,#223d35);">本</div>
+          <div class="card-title-wrap">
+            <span class="badge badge-soon">審査中</span>
+            <h3>本ごよみ</h3>
+          </div>
+        </div>
+        <p>読みたい・積読・読書中・読了を整理し、読了書影カレンダーや再読のあゆみを静かに残せる個人書庫アプリ。</p>
+        <div class="links">
+          <a href="hongoyomi.html">サポート・プライバシー</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="icon-badge" style="background: linear-gradient(180deg,#3b82f6,#1d4ed8);">PW</div>
+          <div class="card-title-wrap">
+            <span class="badge badge-soon">審査中</span>
+            <h3>PackWise 旅行パッキング</h3>
+          </div>
+        </div>
+        <p>旅行の持ち物チェックリスト自動生成と荷物の総重量計算をシンプルに。LCCの重量制限対策にも便利な旅の相棒。</p>
+        <div class="links">
+          <a href="packwise.html">サポート・プライバシー</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="note-box">
+      <span>ご要望・不具合報告・お問い合わせ：<a href="mailto:aito.hikuzawa@gmail.com">aito.hikuzawa@gmail.com</a></span>
+      <a href="app-ads.txt">app-ads.txt</a>
+    </div>
+
+    <footer>
+      <div>その他のアーカイブ：<a href="yuimaru-support.html">ゆいまる サポート</a> / <a href="yuimaru.html">プライバシーポリシー</a></div>
+      <div>&copy; 2026 Aito Takazawa</div>
+    </footer>
+  </div>
 </body>
 </html>
